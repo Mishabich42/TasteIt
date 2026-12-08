@@ -126,7 +126,7 @@ flowchart LR
 | **Мережа** | Ktor Client (OkHttp engine), Kotlinx Serialization |
 | **Зображення** | Coil 3 (Compose + OkHttp) |
 | **AI та переклад** | Google Gemini API (`gemini-3.1-flash-lite`), Google ML Kit Translate |
-| **Дані** | [TheMealDB REST API](https://www.themealdb.com/api.php), Supabase SDK (Postgrest, Auth) |
+| **Дані** | [TheMealDB REST API](https://www.themealdb.com/api.php)|
 | **Локальне сховище** | `FoodLocalStore` (SharedPreferences + JSON) |
 | **DI** | Service Locator (`ServiceLocator`) |
 
@@ -183,8 +183,6 @@ cd TasteIt
 
 ```properties
 GEMINI_API_KEY=your_gemini_api_key
-SUPABASE_URL=your_supabase_url
-SUPABASE_KEY=your_supabase_key
 ```
 
 > 🔒 Файл `local.properties` не потрапляє в Git. Ніколи не публікуй свої ключі.
@@ -202,7 +200,6 @@ SUPABASE_KEY=your_supabase_key
 
 - [TheMealDB](https://www.themealdb.com/) за відкритий API зі стравами
 - [Google ML Kit](https://developers.google.com/ml-kit) та [Gemini](https://ai.google.dev/) за переклад
-- [Supabase](https://supabase.com/) за бекенд-інфраструктуру
 
 ---
 
