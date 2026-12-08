@@ -204,9 +204,9 @@ GEMINI_API_KEY=your_gemini_api_key
 
 ## 🎨 Дизайн
 
-Макети інтерфейсу, палітра кольорів, типографіка та компоненти **Tesltls** зібрані у Figma.
+Макети інтерфейсу, палітра кольорів, типографіка та компоненти **Tesltls** зібрані у Figma: екрани свайпу, пошуку, рецепта й улюбленого, у світлій та темній темах.
 
-[![Figma](https://img.shields.io/badge/Figma-Відкрити%20макет-F24E1E?style=for-the-badge&logo=figma&logoColor=white)]([https://www.figma.com/design/YOUR_FILE_ID/Tesltls](https://www.figma.com/design/xndQF4fxSJHgasDeFYfTZD/Untitled?node-id=0-1&t=uGuX3xE2TIx6eoY1-1))
+[![Figma](https://img.shields.io/badge/Figma-Відкрити%20макет-F24E1E?style=for-the-badge&logo=figma&logoColor=white)](https://www.figma.com/design/xndQF4fxSJHgasDeFYfTZD/Untitled?node-id=0-1)
 ---
 
 ## 📝 Ліцензія
