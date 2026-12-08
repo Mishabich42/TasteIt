@@ -4,7 +4,7 @@
 <!-- 🖼️ Заміни на свій логотип: поклади файл у docs/logo.png -->
 <img src="docs/logo.png" alt="Tesltls logo" width="120" />
 
-# 🍔 Tesltls
+# 🍔 TasteIt
 
 **Що сьогодні з'їсти? Просто свайпни.**
 
