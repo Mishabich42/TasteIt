@@ -200,7 +200,13 @@ GEMINI_API_KEY=your_gemini_api_key
 
 - [TheMealDB](https://www.themealdb.com/) за відкритий API зі стравами
 - [Google ML Kit](https://developers.google.com/ml-kit) та [Gemini](https://ai.google.dev/) за переклад
+---
 
+## 🎨 Дизайн
+
+Макети інтерфейсу, палітра кольорів, типографіка та компоненти **Tesltls** зібрані у Figma.
+
+[![Figma](https://img.shields.io/badge/Figma-Відкрити%20макет-F24E1E?style=for-the-badge&logo=figma&logoColor=white)]([https://www.figma.com/design/YOUR_FILE_ID/Tesltls](https://www.figma.com/design/xndQF4fxSJHgasDeFYfTZD/Untitled?node-id=0-1&t=uGuX3xE2TIx6eoY1-1))
 ---
 
 ## 📝 Ліцензія
