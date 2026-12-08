@@ -196,19 +196,6 @@ SUPABASE_KEY=your_supabase_key
 ```bash
 ./gradlew assembleDebug
 ```
-
----
-
-## 🤝 Внесок
-
-Pull request'и вітаються!
-
-1. Зроби fork репозиторію
-2. Створи гілку: `git checkout -b feature/my-feature`
-3. Закоміть зміни: `git commit -m "feat: add my feature"`
-4. Запуш гілку: `git push origin feature/my-feature`
-5. Відкрий Pull Request
-
 ---
 
 ## 🙏 Подяки
