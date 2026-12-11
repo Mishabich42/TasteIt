@@ -74,4 +74,5 @@ dependencies {
     implementation("io.coil-kt.coil3:coil-network-okhttp:3.6.1")
     implementation("com.google.mlkit:translate:17.0.3")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.9.0")
+    implementation("com.google.android.gms:play-services-ads:23.6.0")
 }

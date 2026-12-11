@@ -1,5 +1,6 @@
 package com.example.tesltls.ui.navigation
 
+import android.app.Activity
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
@@ -9,6 +10,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
@@ -19,6 +21,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.example.tesltls.di.ServiceLocator
 import com.example.tesltls.ui.FoodCategory
+import com.example.tesltls.ui.common.InterstitialAdManager
 import com.example.tesltls.ui.common.entryViewModel
 import com.example.tesltls.ui.components.BottomTab
 import com.example.tesltls.ui.components.FoodBottomBar
@@ -55,6 +58,8 @@ sealed interface Route {
 fun FoodApp() {
     val currentLanguage by ServiceLocator.localStore.selectedLanguage.collectAsStateWithLifecycle()
     val strings = remember(currentLanguage) { getAppStrings(currentLanguage) }
+    val context = LocalContext.current
+    val activity = remember(context) { context as? Activity }
 
     CompositionLocalProvider(LocalAppStrings provides strings) {
         val navController = rememberNavController()
@@ -92,7 +97,11 @@ fun FoodApp() {
                 HomeScreen(
                     viewModel = vm,
                     onCategoryClick = { navController.navigate(Route.Swipe(it.dbValue)) },
-                    onDishClick = { navController.navigate(Route.Actions(it)) }
+                    onDishClick = { dishId ->
+                        InterstitialAdManager.showAdWithFrequency(activity) {
+                            navController.navigate(Route.Actions(dishId))
+                        }
+                    }
                 )
             }
 
@@ -109,7 +118,11 @@ fun FoodApp() {
                     viewModel = vm,
                     category = FoodCategory.fromDb(route.category),
                     onBack = { navController.popBackStack() },
-                    onOpenDish = { navController.navigate(Route.Actions(it)) }
+                    onOpenDish = { dishId ->
+                        InterstitialAdManager.showAdWithFrequency(activity) {
+                            navController.navigate(Route.Actions(dishId))
+                        }
+                    }
                 )
             }
 
@@ -121,7 +134,11 @@ fun FoodApp() {
                 ActionMenuScreen(
                     viewModel = vm,
                     onBack = { navController.popBackStack() },
-                    onOpenRecipe = { navController.navigate(Route.Recipe(route.dishId)) },
+                    onOpenRecipe = {
+                        InterstitialAdManager.showAdWithFrequency(activity) {
+                            navController.navigate(Route.Recipe(route.dishId))
+                        }
+                    },
                     onOpenPlaces = { navController.navigate(Route.Places(route.dishId)) },
                     // "Вийти до меню": повертаємось на головний екран з категоріями
                     onExitToMenu = { navController.popBackStack<Route.Home>(inclusive = false) }
@@ -150,7 +167,11 @@ fun FoodApp() {
                 }
                 FavoritesScreen(
                     viewModel = vm,
-                    onDishClick = { navController.navigate(Route.Actions(it)) }
+                    onDishClick = { dishId ->
+                        InterstitialAdManager.showAdWithFrequency(activity) {
+                            navController.navigate(Route.Actions(dishId))
+                        }
+                    }
                 )
             }
 

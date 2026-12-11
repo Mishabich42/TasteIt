@@ -10,8 +10,10 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.tesltls.di.ServiceLocator
+import com.example.tesltls.ui.common.InterstitialAdManager
 import com.example.tesltls.ui.navigation.FoodApp
 import com.example.tesltls.ui.theme.TesltlsTheme
+import com.google.android.gms.ads.MobileAds
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -19,6 +21,10 @@ class MainActivity : ComponentActivity() {
         requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
 
         ServiceLocator.init(this)
+
+        MobileAds.initialize(this) {
+            InterstitialAdManager.loadAd(this)
+        }
 
         setContent {
             val isDarkTheme by ServiceLocator.localStore.darkThemeEnabled.collectAsStateWithLifecycle(initialValue = false)
