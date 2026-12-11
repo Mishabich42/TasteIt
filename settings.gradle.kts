@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Tesltls"
+rootProject.name = "TasteIt"
 include(":app")
