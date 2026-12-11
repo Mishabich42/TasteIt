@@ -20,17 +20,22 @@ import io.ktor.http.contentType
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import java.io.IOException
 import java.net.URLEncoder
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
 import kotlin.coroutines.cancellation.CancellationException
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.tasks.await
+import io.ktor.client.plugins.HttpRequestTimeoutException
 
 /**
  * Оптимізований сервіс перекладу страв та рецептів через Google Gemini API (gemini-3.1-flash-lite)
  * з розширеним тайм-аутом, миттєвим кешуванням готових об'єктів страв та ML Kit fallback.
  */
 class GoogleTranslationService {
+
+    private val json = Json { ignoreUnknownKeys = true }
 
     private val client = HttpClient(OkHttp) {
         install(HttpTimeout) {
@@ -233,27 +238,59 @@ class GoogleTranslationService {
     }
 
     private suspend fun callGeminiApi(prompt: String): String {
-        return try {
-            val url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key=$apiKey"
-            val request = GeminiRequest(
-                contents = listOf(
-                    GeminiContent(
-                        parts = listOf(GeminiPart(text = prompt))
-                    )
+        val url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key=$apiKey"
+        val request = GeminiRequest(
+            contents = listOf(
+                GeminiContent(
+                    parts = listOf(GeminiPart(text = prompt))
                 )
             )
+        )
+        val requestBody = json.encodeToString(request)
 
-            val response = client.post(url) {
-                contentType(ContentType.Application.Json)
-                setBody(Json.encodeToString(request))
+        val maxRetries = 3
+        var currentDelayMs = 1000L
+
+        for (attempt in 0..maxRetries) {
+            try {
+                val response = client.post(url) {
+                    contentType(ContentType.Application.Json)
+                    setBody(requestBody)
+                }
+
+                val statusCode = response.status.value
+                val responseString = response.bodyAsText()
+
+                if (statusCode == 200) {
+                    val geminiResponse = json.decodeFromString<GeminiResponse>(responseString)
+                    return geminiResponse.candidates?.firstOrNull()?.content?.parts?.firstOrNull()?.text.orEmpty()
+                }
+
+                if (statusCode == 503 || statusCode == 429 || statusCode in 500..599) {
+                    Log.w("GeminiTranslate", "Gemini API returned status $statusCode (attempt ${attempt + 1}/${maxRetries + 1}). Retrying in ${currentDelayMs}ms...")
+                    if (attempt < maxRetries) {
+                        delay(currentDelayMs)
+                        currentDelayMs *= 2
+                        continue
+                    } else {
+                        throw Exception("Gemini API error ($statusCode) after ${maxRetries + 1} attempts: $responseString")
+                    }
+                } else {
+                    throw Exception("Gemini API error ($statusCode): $responseString")
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                if (attempt < maxRetries && e is IOException) {
+                    Log.w("GeminiTranslate", "Gemini API network error (attempt ${attempt + 1}/${maxRetries + 1}): ${e.message}. Retrying in ${currentDelayMs}ms...")
+                    delay(currentDelayMs)
+                    currentDelayMs *= 2
+                } else {
+                    throw e
+                }
             }
-
-            val responseString = response.bodyAsText()
-            val geminiResponse = Json { ignoreUnknownKeys = true }.decodeFromString<GeminiResponse>(responseString)
-            geminiResponse.candidates?.firstOrNull()?.content?.parts?.firstOrNull()?.text.orEmpty()
-        } catch (e: CancellationException) {
-            throw e
         }
+        throw Exception("Gemini API failed after $maxRetries retries")
     }
 
     private fun parseGeminiResponse(text: String): Map<String, String> {

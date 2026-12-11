@@ -123,14 +123,14 @@ fun ProfileScreen() {
                 ) {
                     Column(Modifier.weight(1f)) {
                         Text(
-                            text = "Темна тема",
+                            text = strings.darkThemeTitle,
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold,
                             color = FoodColors.TextPrimary
                         )
                         Spacer(Modifier.height(4.dp))
                         Text(
-                            text = "Увімкнути темне оформлення інтерфейсу",
+                            text = strings.darkThemeSub,
                             fontSize = 13.sp,
                             color = FoodColors.TextSecondary,
                             lineHeight = 18.sp
