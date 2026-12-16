@@ -25,6 +25,16 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x gradlew
 
+      - name: Generate Dokka HTML docs
+        run: ./gradlew dokkaHtml
+
+      - name: Upload Dokka report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dokka-html-docs
+          path: app/build/dokka/html/
+
       - name: Unit tests
         run: ./gradlew testDebugUnitTest
 
