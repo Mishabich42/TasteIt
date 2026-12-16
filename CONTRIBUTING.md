@@ -10,7 +10,7 @@
   - Ресурси (`res/`): `snake_case` з префіксом типу (`ic_heart.xml`, `cat_pizza.png`).
 
 ## 2. Архітектура та структура пакетів
-- `domain/` — чисті бізнес-моделі (`Dish`, `Place`, `AppLanguage`), винятки та інтерфейси репозиторіїв без залежностей від Android UI.
+- `domain/`  — чисті бізнес-моделі (`Dish`, `Place`, `AppLanguage`), винятки та інтерфейси репозиторіїв без залежностей від Android UI.
 - `data/` — реалізація сховищ (`FoodLocalStore`), мережеві клієнти (`MealDbApiClient`), переклад (`GoogleTranslationService`) та репозиторій (`FoodRepositoryImpl`).
 - `ui/` — екрани Jetpack Compose, ViewModel, теми, локалізація (`AppStrings`) та допоміжні функції.
 
