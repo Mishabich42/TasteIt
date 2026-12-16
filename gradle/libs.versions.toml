@@ -9,7 +9,8 @@ activityCompose = "1.8.0"
 kotlin = "2.4.21"
 composeBom = "2026.02.01"
 supabase = "3.9.0"   # остання стабільна з GitHub Releases
-ktor = "3.0.3"       # як у release notes цієї версії supabase-kt
+ktor = "3.0.3"
+dokka = "2.0.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -35,4 +36,4 @@ ktor-client-okhttp = { module = "io.ktor:ktor-client-okhttp", version.ref = "kto
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
-
+dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
