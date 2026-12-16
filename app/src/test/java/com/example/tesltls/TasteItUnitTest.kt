@@ -5,6 +5,10 @@ import com.example.tesltls.domain.model.AppLanguage
 import com.example.tesltls.domain.model.Dish
 import com.example.tesltls.domain.model.Place
 import com.example.tesltls.domain.model.PlaceWithPrice
+import com.example.tesltls.domain.repository.FoodRepositoryException
+import com.example.tesltls.ui.FoodCategory
+import com.example.tesltls.ui.common.formatPrice
+import com.example.tesltls.ui.common.toUserMessage
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -76,8 +80,8 @@ class TasteItUnitTest {
         assertEquals(195.0, offer.price)
         assertNotEquals(dish.id, place.id)
     }
-}
-@Test
+
+    @Test
     fun foodCategory_fromDb_matchesDbValueEnumNameAndMealDbCategory() {
         assertEquals(FoodCategory.SOUPS, FoodCategory.fromDb("Soups"))
         assertEquals(FoodCategory.DESSERTS, FoodCategory.fromDb("dessert"))
@@ -134,3 +138,4 @@ class TasteItUnitTest {
 
         assertEquals(listOf(pizza), store.getLikedDishes())
     }
+}
