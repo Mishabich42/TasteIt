@@ -1,7 +1,7 @@
 
 <div align="center">
 
-<!-- 🖼️ Заміни на свій логотип: поклади файл у docs/logo.png -->
+
 <img src="docs/logo.png" alt="Tesltls logo" width="120" />
 
 # 🍔 TasteIt
@@ -28,7 +28,7 @@ Android-застосунок для вибору та приготування �
 
 <br/>
 
-<!-- 🎬 Додай демо-GIF: docs/demo.gif -->
+
 <img src="docs/demo.gif" alt="Tesltls demo" width="280" />
 
 </div>
